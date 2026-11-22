@@ -1598,6 +1598,49 @@ body[data-vehicle="idtiguan"] .hero #jf-photo img{object-position:center center!
  }
 }
 </style>
+<style id="jf-mobile-v7-final">
+/* JF VAG V7 mobile Home corrections: no changes to desktop or other models' imagery. */
+@media (max-width:900px) and (orientation:portrait) {
+  /* Use document scrolling rather than an inner clipped Home container. */
+  html body[data-page="Home"]{height:auto!important;min-height:100dvh!important;overflow-y:auto!important;}
+  html body[data-page="Home"] #app,
+  html body[data-page="Home"] #app .stage {height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;}
+  /* Permit the battery row to scroll beyond the fixed navigation. */
+  html body[data-page="Home"] #app .content {padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))!important;overflow:visible!important;}
+  html body[data-page="Home"] #app #pageHome.active {padding-bottom:22px!important;overflow:visible!important;}
+  /* Tiguan: move the card upward by cropping empty ground only. */
+  html body[data-page="Home"][data-vehicle="idtiguan"] #app .hero {height:clamp(350px,46svh,420px)!important;min-height:0!important;max-height:none!important;}
+  html body[data-page="Home"][data-vehicle="idtiguan"] #app .hero #jf-photo img {object-position:center 29%!important;}
+  html body[data-page="Home"][data-vehicle="idtiguan"][data-scenery="forest"][data-camping="running"] #app .hero #jf-photo img {object-position:center top!important;}
+  /* The headline stays in the sky, clear of the vehicle. */
+  html body[data-page="Home"][data-vehicle="idtiguan"] #app .hero .hero-title {left:20px!important;top:48px!important;right:auto!important;width:48%!important;max-width:190px!important;margin:0!important;padding:0!important;transform:none!important;}
+  html body[data-page="Home"][data-vehicle="idtiguan"] #app .hero .hero-title .bigtype {font-size:clamp(22px,6.5vw,28px)!important;line-height:.96!important;letter-spacing:-.035em!important;}
+  html body[data-page="Home"][data-vehicle="idtiguan"] #app .hero .hero-title .eyebrow {font-size:clamp(10px,2.7vw,12px)!important;white-space:nowrap!important;}
+  html body[data-page="Home"][data-vehicle="idtiguan"] #app .hero .hero-title .subtext {display:none!important;}
+}
+
+/* Short portrait screens: keep both battery tiles visible before fixed nav. */
+@media (max-width:900px) and (orientation:portrait) and (max-height:720px) {
+  html body[data-page="Home"][data-vehicle="idtiguan"] #app .hero {height:clamp(290px,47svh,340px)!important;min-height:0!important;}
+  html body[data-page="Home"][data-vehicle="idtiguan"] #app .hero #jf-photo img {object-position:center 16%!important;}
+  html body[data-page="Home"][data-vehicle="idtiguan"][data-scenery="forest"][data-camping="running"] #app .hero #jf-photo img {object-position:center top!important;}
+}
+
+/* Smaller phones: the legacy three cars also need a shorter photo so battery cards are not behind navigation. */
+@media (max-width:900px) and (orientation:portrait) and (max-height:720px) {
+  html body[data-page="Home"]:not([data-vehicle="idtiguan"]) #app .hero {
+    height:clamp(280px,47svh,330px)!important;min-height:0!important;max-height:none!important;
+  }
+}
+
+/* Compact running controls on short screens without shrinking the status digits. */
+@media (max-width:900px) and (orientation:portrait) and (max-height:720px) {
+  html body[data-page="Home"] #pageHome .home-camp-card {padding:10px!important;gap:6px!important;}
+  html body[data-page="Home"] #pageHome .home-start {height:48px!important;min-height:48px!important;}
+  html body[data-page="Home"] #pageHome .home-run-note {display:none!important;}
+}
+
+</style>
 </head>
 <body data-theme="A"><div class="app" id="app"><aside aria-label="主選單" class="v14-sidebar">
 <div class="v14-brand"><div class="v14-mark">△</div><b>JFVAG</b><small>CAMPING</small></div>
@@ -1805,7 +1848,7 @@ body .hero .hero-scenery::before,body .hero .hero-scenery::after {content:none!i
    const hero=img.closest('.hero');
    const splitPanel=(themed || document.body.dataset.page!=='Home') && hero.clientHeight>0 && hero.clientWidth/hero.clientHeight<1.35;
    const desktopPath=splitPanel?mobilePath:(themed?scenery+'/'+dk+'.webp':IMAGES[dk]);
-   const suffix=forest && model==='enyaq'?'?ref=birch2':''; const bust=p=>model==='idtiguan'?p+(p.includes('?')?'&':'?')+'v=mobile5':p;
+   const suffix=forest && model==='enyaq'?'?ref=birch2':''; const bust=p=>model==='idtiguan'?p+(p.includes('?')?'&':'?')+'v=mobile7':p;
    if(hero.clientWidth && hero.clientHeight){
      // End the lake crop below the wheels; continue the same photo behind the controls.
      const photoHeight=hero.clientWidth*(scenery==='lighthouse'?1.5:16/9);
