@@ -1542,7 +1542,35 @@ body[data-camping="running"] #pageCamping .camping-prefs-desc {color:var(--night
  body[data-scenery="lighthouse"] #app .hero .hero-title {top:clamp(58px,8vh,82px)!important}
  body[data-scenery="lighthouse"] #app .hero .bigtype {font-size:clamp(26px,3.2vw,54px)!important}
 }
-</style></head>
+</style><style id="jf-mobile-layout-fix-20261122">
+/* JF VAG Camping: mobile home layout adjustment, 2026-11-22.
+   Keep all existing vehicle assets, controls, settings, JS and desktop CSS. */
+@media (max-width:900px) and (orientation:portrait) {
+  /* Reserve more of the screen for usable controls instead of the giant photo. */
+  html body[data-page="Home"][data-scenery] #app .hero {
+    height:min(115vw, 55svh)!important;
+    min-height:300px!important;
+    max-height:580px!important;
+  }
+  /* Main control card must remain accessible above the fixed bottom navigation. */
+  html body[data-page="Home"] #app .content {
+    padding-bottom:calc(96px + env(safe-area-inset-bottom, 0px))!important;
+  }
+  html body[data-page="Home"] #app #pageHome.active {
+    padding-bottom:12px!important;
+    overflow:visible!important;
+  }
+  html body[data-page="Home"] #app #pageHome .home-camp-card {
+    transform:none!important;
+    margin-top:0!important;
+  }
+  html body[data-page="Home"] #app .bottomnav {
+    z-index:100!important;
+  }
+}
+
+</style>
+</head>
 <body data-theme="A"><div class="app" id="app"><aside aria-label="主選單" class="v14-sidebar">
 <div class="v14-brand"><div class="v14-mark">△</div><b>JFVAG</b><small>CAMPING</small></div>
 <button class="v14-nav active" data-v14-nav="Home" type="button"><span>⌂</span><b data-t="navHome">車輛</b></button>
