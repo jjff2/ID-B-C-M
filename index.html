@@ -1524,6 +1524,14 @@ body[data-camping="running"] #pageCamping .camping-prefs-desc {color:var(--night
 #homeEndTime {font-size:.9rem;font-weight:600;line-height:1.4}
 #homeCampCard.is-running #homeDuration {font-size:clamp(1.6rem,6vw,2.5rem)!important;font-variant-numeric:tabular-nums}
 #homeCampCard:not(.is-running) #homeDuration,#pageHome .battery-reading.missing {font-size:1rem!important}
+</style><style>
+@media(min-width:901px){
+  #homeCampCard.is-running .home-camp-metrics {display:flex;flex-wrap:wrap;align-items:flex-end;gap:.65rem 1rem}
+  #homeCampCard.is-running .home-camp-metrics>div:first-child {flex:0 0 max-content}
+  #homeCampCard.is-running .home-camp-metrics>div:last-child {flex:1 1 10rem}
+  body[data-camping="running"]:not([data-page="Home"]) #app .stage .content {background:var(--night-bg)!important}
+  body[data-page="Home"][data-scenery="forest"] #app .hero .hero-title {top:clamp(58px,8vh,82px)!important}
+}
 </style></head>
 <body data-theme="A"><div class="app" id="app"><aside aria-label="主選單" class="v14-sidebar">
 <div class="v14-brand"><div class="v14-mark">△</div><b>JFVAG</b><small>CAMPING</small></div>
@@ -1727,7 +1735,7 @@ body .hero .hero-scenery::before,body .hero .hero-scenery::after {content:none!i
    const forest=document.body.dataset.scenery==='forest';
    const mobilePath=forest?'forest/'+mk+'.webp':IMAGES[mk];
    const hero=img.closest('.hero');
-   const splitPanel=forest && hero.clientHeight>0 && hero.clientWidth/hero.clientHeight<1.35;
+   const splitPanel=(forest || document.body.dataset.page!=='Home') && hero.clientHeight>0 && hero.clientWidth/hero.clientHeight<1.35;
    const desktopPath=splitPanel?mobilePath:(forest?'forest/'+dk+'.webp':IMAGES[dk]);
    const suffix=forest && model==='enyaq'?'?ref=birch2':'';
    if(forest && hero.clientWidth && hero.clientHeight){
