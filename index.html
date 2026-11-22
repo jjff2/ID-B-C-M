@@ -1598,22 +1598,7 @@ body[data-vehicle="idtiguan"] .hero #jf-photo img{object-position:center center!
  }
 }
 </style>
-<style id="jf-mobile-v6-layout-fix">
-@media(max-width:900px) and (orientation:portrait){
-/* Prevent the headline from covering the Tiguan bonnet and windscreen. */
-body[data-vehicle="idtiguan"] .hero .hero-title{top:7%!important;left:20px!important;right:auto!important;max-width:62%!important;z-index:6!important}
-body[data-vehicle="idtiguan"] .hero .bigtype{font-size:clamp(27px,7.4vw,37px)!important;line-height:.94!important;letter-spacing:-.035em!important}
-body[data-vehicle="idtiguan"] .hero .eyebrow{font-size:clamp(10px,2.8vw,13px)!important}
-body[data-vehicle="idtiguan"] .hero .subtext{display:none!important}
-/* Reduce unused foreground while retaining a full vehicle above the card. */
-body[data-vehicle="idtiguan"][data-page="Home"] .hero{height:clamp(490px,68dvh,760px)!important;min-height:490px!important}
-/* Ensure the page, not a clipped inner panel, owns scrolling. */
-html,body,body .app,body .stage,body .content{overflow-y:visible!important;max-height:none!important}
-body[data-page="Home"] .content{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))!important}
-body[data-page="Home"] #pageHome.active{overflow:visible!important;max-height:none!important;padding-bottom:28px!important}
-body[data-page="Home"] .bottomnav{position:fixed!important}
-}
-</style></head>
+</head>
 <body data-theme="A"><div class="app" id="app"><aside aria-label="主選單" class="v14-sidebar">
 <div class="v14-brand"><div class="v14-mark">△</div><b>JFVAG</b><small>CAMPING</small></div>
 <button class="v14-nav active" data-v14-nav="Home" type="button"><span>⌂</span><b data-t="navHome">車輛</b></button>
