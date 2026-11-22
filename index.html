@@ -1501,7 +1501,7 @@ body[data-camping="running"] #pageCamping .camping-prefs-desc {color:var(--night
   }
   body[data-page="Home"][data-scenery="forest"] #app .content {
     position:relative!important;inset:auto!important;height:auto!important;
-    background:var(--forest-floor-photo) center bottom / 100% var(--forest-floor-scale) no-repeat!important;
+    background:var(--forest-floor-photo) center var(--forest-floor-offset) / 100% auto no-repeat #101b1f!important;
   }
   body[data-page="Home"][data-scenery="forest"] #app #pageHome.active {position:static!important;transform:none!important;height:auto!important;}
 }
@@ -1519,7 +1519,12 @@ body[data-camping="running"] #pageCamping .camping-prefs-desc {color:var(--night
   }
 }
 </style>
-</head>
+<style>
+#homeEndTime:empty {display:none}
+#homeEndTime {font-size:.9rem;font-weight:600;line-height:1.4}
+#homeCampCard.is-running #homeDuration {font-size:clamp(1.6rem,6vw,2.5rem)!important;font-variant-numeric:tabular-nums}
+#homeCampCard:not(.is-running) #homeDuration,#pageHome .battery-reading.missing {font-size:1rem!important}
+</style></head>
 <body data-theme="A"><div class="app" id="app"><aside aria-label="主選單" class="v14-sidebar">
 <div class="v14-brand"><div class="v14-mark">△</div><b>JFVAG</b><small>CAMPING</small></div>
 <button class="v14-nav active" data-v14-nav="Home" type="button"><span>⌂</span><b data-t="navHome">車輛</b></button>
@@ -1532,10 +1537,10 @@ body[data-camping="running"] #pageCamping .camping-prefs-desc {color:var(--night
 <div class="hero-title"><div class="eyebrow" id="modelLabel">ID. Buzz · Overnight Mode</div><h1 class="bigtype">YOUR<br/>ESCAPE</h1><div class="subtext" id="heroCaption">Your camping space is ready.</div></div>
 <div class="hero-bottom">JFVAG CAMPING</div>
 </div><div class="content"><div class="content-header"><b id="contentHeader">車輛總覽</b><span id="clock">12:33</span></div>
-<section class="panel active" id="pageHome"><div class="grid2 battery-summary-grid"><div class="tile" id="cardBattery"><div class="tile-title" data-t="batteryHv">高壓電池</div><div class="tile-value battery-reading" id="hvBatteryValue">--</div><div class="tile-icon battery-icon"><svg fill="none" stroke="currentColor" stroke-width="1.7" viewbox="0 0 24 24"><rect height="12" rx="2" width="18" x="2" y="6"></rect><path d="M22 10v4M5 9h11v6H5z" fill="currentColor" opacity=".4"></path></svg></div></div><div class="tile" id="cardAuxBattery"><div class="tile-title" data-t="battery12v">12V 小電瓶</div><div class="tile-value battery-reading" id="auxBatteryValue">--</div><div class="tile-icon battery-icon"><svg fill="none" stroke="currentColor" stroke-width="1.7" viewbox="0 0 24 24"><rect height="13" rx="2" width="18" x="3" y="7"></rect><path d="M7 7V4h3v3M14 7V4h3v3M7 13h5m-2.5-2.5v5M15 13h4"></path></svg></div></div></div>
+<section class="panel active" id="pageHome"><div class="grid2 battery-summary-grid"><div class="tile" id="cardBattery"><div class="tile-title" data-t="batteryHv">高壓電池</div><div class="tile-value battery-reading" id="hvBatteryValue">尚無資料</div><small id="hvBatteryValueStatus"></small><div class="tile-icon battery-icon"><svg fill="none" stroke="currentColor" stroke-width="1.7" viewbox="0 0 24 24"><rect height="12" rx="2" width="18" x="2" y="6"></rect><path d="M22 10v4M5 9h11v6H5z" fill="currentColor" opacity=".4"></path></svg></div></div><div class="tile" id="cardAuxBattery"><div class="tile-title" data-t="battery12v">12V 小電瓶</div><div class="tile-value battery-reading" id="auxBatteryValue">尚無資料</div><small id="auxBatteryValueStatus"></small><div class="tile-icon battery-icon"><svg fill="none" stroke="currentColor" stroke-width="1.7" viewbox="0 0 24 24"><rect height="13" rx="2" width="18" x="3" y="7"></rect><path d="M7 7V4h3v3M14 7V4h3v3M7 13h5m-2.5-2.5v5M15 13h4"></path></svg></div></div></div>
 <div class="home-camp-card" id="homeCampCard">
 <div class="home-camp-top">
-<div class="home-camp-heading"><span class="home-camp-eyebrow" id="homeCampEyebrow">露營模式</span><strong aria-live="polite" id="homeCampTitle">準備出發</strong></div>
+<div class="home-camp-heading"><span class="home-camp-eyebrow" id="homeCampEyebrow">露營模式</span><strong aria-live="polite" id="homeCampTitle">預計運作 8 小時</strong><span id="homeEndTime"></span></div>
 </div>
 <div class="home-camp-metrics">
 <div><span class="metric-label" id="homeDurationLabel">運作時間</span><strong class="metric-value" id="homeDuration">8 <small>小時</small></strong></div>
@@ -1578,15 +1583,18 @@ const activePrefs=()=>s.prefsByVehicle[s.vehicle]||preferenceDefaults;
 const save=()=>{try{localStorage.setItem('jfvag-camping-clean-v15-2',JSON.stringify(s))}catch(e){}};
 const pick=(zh,en,ja)=>s.lang==='ja'?ja:s.lang==='zh'?zh:en;const locale={zh:{scenery:'場景樣式',lake:'山湖',forest:'森林',status:'露營模式',battery:'電量',batteryHv:'高壓電池',battery12v:'12V 小電瓶',climate:'空調',off:'空調 OFF',recirc:'內循環',climateControl:'空調控制',autoHint:'AUTO 自動調整風量，Low／Medium／High 是自動強度',auto:'自動空調',front:'前座',rear:'後座',fan:'手動風量',acLogic:'內循環代為開啟的 A/C，會在內循環關閉時還原；手動開啟的 A/C 不受影響。',campingSettingsTitle:'露營設定',campingHint:'設定運作時間、模式與車輛便利功能',campingPreferences:'車輛便利設定',campingPreferencesHint:'依車型分別記憶，切換車型後自動帶入',remaining:'剩餘時間',profile:'露營模式',runtime:'運作時間',settings:'設定',settingsHint:'語言與介面風格',selectVehicle:'選擇車型',vehicleSettingsHint:'切換車型後，自動載入該車型的空調與露營偏好設定。',language:'語言',reset:'重設設定',navHome:'車輛',navClimate:'空調',navCamping:'露營',navSettings:'設定',demo:''},en:{scenery:'Scenery',lake:'Mountain lake',forest:'Forest',status:'Camping mode',battery:'Battery',batteryHv:'High-voltage battery',battery12v:'12V battery',climate:'Climate',off:'Climate OFF',recirc:'Recirc',climateControl:'Climate control',autoHint:'AUTO adjusts fan dynamically. Low / Medium / High are AUTO strengths.',auto:'AUTO climate',front:'Front',rear:'Rear',fan:'Manual fan',acLogic:'Recirculation-triggered A/C turns off when recirculation ends. Manually enabled A/C remains on.',campingSettingsTitle:'Camping settings',campingHint:'Set duration, mode and vehicle conveniences',campingPreferences:'Vehicle conveniences',campingPreferencesHint:'Saved separately for each vehicle',remaining:'Time remaining',profile:'Camping profile',runtime:'Runtime',settings:'Settings',settingsHint:'Language and appearance',selectVehicle:'Select vehicle',vehicleSettingsHint:'Switching vehicles automatically loads the climate and camping preferences saved for that vehicle.',language:'Language',reset:'Reset settings',navHome:'Vehicle',navClimate:'Climate',navCamping:'Camping',navSettings:'Settings',demo:''},ja:{scenery:'風景スタイル',lake:'山と湖',forest:'森林',status:'キャンプモード',battery:'バッテリー',batteryHv:'駆動用バッテリー',battery12v:'12V 補機バッテリー',climate:'エアコン',off:'エアコン OFF',recirc:'内気循環',climateControl:'空調設定',autoHint:'AUTO は風量を自動調整します。Low／Medium／High は自動運転の強さです',auto:'オートエアコン',front:'フロント',rear:'リア',fan:'手動風量',acLogic:'内気循環で自動的にオンになった A/C は、内気循環をオフにすると元に戻ります。手動でオンにした A/C は維持されます。',campingSettingsTitle:'キャンプ設定',campingHint:'運転時間・モード・車両の便利機能を設定',campingPreferences:'車両の便利機能',campingPreferencesHint:'車種ごとに設定を保存します',remaining:'残り時間',profile:'キャンプモード',runtime:'運転時間',settings:'設定',settingsHint:'言語と画面スタイル',selectVehicle:'車種を選択',vehicleSettingsHint:'車種を切り替えると、その車種に保存された空調とキャンプの設定が自動的に読み込まれます。',language:'言語',reset:'設定をリセット',navHome:'車両',navClimate:'空調',navCamping:'キャンプ',navSettings:'設定',demo:''}};
 // Vehicle readings are supplied only by a real data source. Never reuse one car's values for another.
-const batteryReadings=Object.fromEntries(['buzz','id45','enyaq'].map(id=>[id,{hvSoc:null,auxVoltage:null,updatedAt:0}]));
+const batteryReadings=Object.fromEntries(['buzz','id45','enyaq'].map(id=>[id,{hvSoc:null,auxVoltage:null,hvTime:0,auxTime:0,loading:false}]));
 const validSoc=v=>typeof v==='number'&&Number.isFinite(v)&&v>=0&&v<=100;
 const validVoltage=v=>typeof v==='number'&&Number.isFinite(v)&&v>=0&&v<=20;
 window.JFVAG=Object.freeze({updateBattery({vehicle,hvSoc,auxVoltage}={}){
  if(!Object.prototype.hasOwnProperty.call(batteryReadings,vehicle))return false;
  const r=batteryReadings[vehicle];
- r.hvSoc=validSoc(hvSoc)?hvSoc:null;
- r.auxVoltage=validVoltage(auxVoltage)?auxVoltage:null;
- r.updatedAt=Date.now();render();return true;
+ if(validSoc(hvSoc)){r.hvSoc=hvSoc;r.hvTime=Date.now()}
+ if(validVoltage(auxVoltage)){r.auxVoltage=auxVoltage;r.auxTime=Date.now()}
+ r.loading=false;render();return true;
+},setBatteryLoading(vehicle,loading){
+ if(!Object.hasOwn(batteryReadings,vehicle))return false;
+ batteryReadings[vehicle].loading=loading===true;render();return true;
 }});const models={buzz:{name:'ID. Buzz',chip:'ID.',desc:'Electric camping van',range:7,type:'front'},id45:{name:'ID.4 / ID.5',chip:'ID.4/5',desc:'Electric SUV',range:4,type:'side'},enyaq:{name:'Škoda Enyaq',chip:'ENYAQ',desc:'Electric SUV',range:null,type:'enyaq'}};
 const prefs=[['lights','車輛照明','Vehicle lighting','露營期間是否保留照明','Keep vehicle lighting while camping','車両の照明','キャンプ中の照明設定'],['keyless','Keyless Access','Keyless Access','露營期間允許感應解鎖','Allow proximity unlocking while camping','Keyless Access','キャンプ中の近接解錠を許可'],['windows','車窗便利開關','Convenience windows','裝設通風窗網時建議關閉','Consider disabling when using ventilation grilles','ウィンドウ便利操作','換気用ウィンドウネット使用時はオフを推奨'],['mirrors','後視鏡自動收折','Automatic mirror folding','上鎖時自動收折後視鏡','Fold mirrors automatically when locking','ドアミラー自動格納','施錠時にドアミラーを自動で格納']];const t=k=>(locale[s.lang]||locale.zh)[k]||k;
 function carSVG(type){let front=type==='front';let color=type==='front'?'#d9c5a8':type==='enyaq'?'#236eb2':'#e9edf1';let shine=type==='front'?'#f9eedf':type==='enyaq'?'#76d2ff':'#fff';
@@ -1618,18 +1626,29 @@ function changeHoursBy(delta){
 }
 function updateTimer(){if(s.until&&Date.now()>=s.until){endCamping();return}let secs=isRunning()?Math.ceil((s.until-Date.now())/1000):s.hours*3600;let p=[Math.floor(secs/3600),Math.floor(secs%3600/60),secs%60].map(v=>String(v).padStart(2,'0'));
 const active=isRunning();document.body.dataset.camping=active?'running':'idle';
-$('homeDurationLabel').textContent=active?pick('剩餘時間','Time remaining','残り時間'):pick('預設時間','Preset duration','設定時間');
-$('homeDuration').innerHTML=active?p.join(':'):(s.hours+' <small>'+pick('小時','hours','時間')+'</small>');
+$('homeDurationLabel').textContent=active?t('remaining'):pick('露營狀態','Status','状態');
+$('homeDuration').textContent=active?p.join(':'):pick('待機中','Standby','待機中');
 $('homeStartText').textContent=active?pick('結束露營模式','End camping mode','キャンプモードを終了'):pick('啟動露營模式','Start camping mode','キャンプモードを開始');
 $('homeStart').classList.toggle('running',active);
 $('homeStart').setAttribute('aria-label',$('homeStartText').textContent);
 $('homeRunNote').textContent=active?(s.powerOff?pick('空調已關閉，露營倒數仍在進行','Climate is off; camping countdown continues','空調は停止中ですが、キャンプのカウントダウンは継続しています'):pick('露營模式運作中','Camping mode is running','キャンプモード運転中')):pick('啟動後顯示剩餘時間','Remaining time appears here when started','開始すると残り時間が表示されます');
 $('homeCampCard').classList.toggle('is-running',active)}
 function render(){let car=models[s.vehicle]||models.buzz;s.theme='F';document.body.dataset.theme='B';document.body.dataset.scene=s.theme;document.body.dataset.scenery=s.scenery==='forest'?'forest':'lake';$('scenery').value=document.body.dataset.scenery;document.body.dataset.page=s.page;document.documentElement.lang=s.lang==='ja'?'ja':s.lang==='en'?'en':'zh-Hant';document.body.dataset.vehicle=s.vehicle;$('scenesTitle').textContent=pick('旅行場景','Travel scenes','旅の風景');$('scenesHint').textContent=pick('選擇喜歡的風景','Choose your scenery','風景を選択');$$('[data-v14-nav]').forEach(b=>b.classList.toggle('active',b.dataset.v14Nav===s.page));
-$$('[data-v14-scene]').forEach(b=>{b.classList.toggle('active',b.dataset.v14Scene===s.theme);b.setAttribute('aria-pressed',String(b.dataset.v14Scene===s.theme));});const battery=batteryReadings[s.vehicle];const fresh=battery.updatedAt>0&&Date.now()-battery.updatedAt<60000;
-$('hvBatteryValue').textContent=fresh&&validSoc(battery.hvSoc)?battery.hvSoc.toFixed(0)+'%':'--';
-$('auxBatteryValue').innerHTML=fresh&&validVoltage(battery.auxVoltage)?battery.auxVoltage.toFixed(1)+' <small>V</small>':'--';
-$('cardBattery').title=$('cardAuxBattery').title=fresh?pick('已取得車輛資料','Vehicle data received','車両データを受信しました'):pick('尚無有效車輛數據','No current vehicle data','有効な車両データがありません');$('vehicle').setAttribute('aria-label',pick('選擇車型','Choose vehicle','車種を選択'));$('vehicle').value=s.vehicle;$('modelLabel').textContent=car.name+' · '+pick('露營空調','Overnight Mode','キャンプ空調');$('heroCaption').textContent=pick('自在停泊，舒適隨行','Comfort wherever you park','どこに停めても、心地よく');$('homeCampEyebrow').textContent=pick('露營模式','CAMPING MODE','キャンプモード');$('homeCampTitle').textContent=isRunning()?pick('露營進行中','Camping in progress','キャンプ中'):pick('隨時準備出發','Ready when you are','いつでも出発できます');$('homeClimateLabel').textContent=pick('空調設定','Climate settings','空調設定');const levelNames={low:['低','Low','弱'],medium:['中','Medium','中'],high:['高','High','強']};
+$$('[data-v14-scene]').forEach(b=>{b.classList.toggle('active',b.dataset.v14Scene===s.theme);b.setAttribute('aria-pressed',String(b.dataset.v14Scene===s.theme));});const battery=batteryReadings[s.vehicle];function showReading(id,value,at,units,digits){
+ const field=$(id), label=$(id+'Status');
+ field.textContent=at?value.toFixed(digits)+units:(battery.loading?pick('讀取中','Loading','読込中'):pick('尚無資料','No data','データなし'));
+ field.classList.toggle('missing',!at);
+ const stale=at && Date.now()-at>=60000;
+ const date=new Date(at);
+ const stamp=at?date.toLocaleString(pick('zh-TW','en-GB','ja-JP'),{...(date.toDateString()!==new Date().toDateString()?{month:'numeric',day:'numeric'}:{}),hour:'2-digit',minute:'2-digit',hourCycle:'h23'}):'';
+ label.textContent=stale?pick('最後更新 ','Last updated ','最終更新 ')+stamp:'';
+}
+showReading('hvBatteryValue',battery.hvSoc,battery.hvTime,'%',0);
+showReading('auxBatteryValue',battery.auxVoltage,battery.auxTime,' V',1);
+$('vehicle').setAttribute('aria-label',pick('選擇車型','Choose vehicle','車種を選択'));$('vehicle').value=s.vehicle;$('modelLabel').textContent=car.name+' · '+pick('露營空調','Overnight Mode','キャンプ空調');$('heroCaption').textContent=pick('自在停泊，舒適隨行','Comfort wherever you park','どこに停めても、心地よく');$('homeCampEyebrow').textContent=pick('露營模式','CAMPING MODE','キャンプモード');$('homeCampTitle').textContent=isRunning()?pick('露營進行中','Camping in progress','キャンプ中'):pick('預計運作 '+s.hours+' 小時','Planned runtime · '+s.hours+' h','運転予定 '+s.hours+' 時間');const end=new Date(s.until);
+const endLabel=end.toLocaleString(pick('zh-TW','en-GB','ja-JP'),{...(end.toDateString()!==new Date().toDateString()?{month:'numeric',day:'numeric'}:{}),hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+$('homeEndTime').textContent=isRunning()?pick('預計 '+endLabel+' 結束','Ends '+endLabel,endLabel+' 終了予定'):'';
+$('homeClimateLabel').textContent=pick('空調設定','Climate settings','空調設定');const levelNames={low:['低','Low','弱'],medium:['中','Medium','中'],high:['高','High','強']};
 const fanText=s.fanMode==='auto'?('AUTO · '+levelNames[s.autoLevel][s.lang==='zh'?0:s.lang==='ja'?2:1]):pick('手動風量','Manual fan','手動風量');
 $('homeClimateSummary').textContent=s.profile+'  /  '+s.frontTemp+'°C  /  '+fanText;$('contentHeader').textContent={Home:pick('車輛總覽','Vehicle overview','車両の概要'),Climate:t('climate'),Camping:t('navCamping'),Settings:t('settings'),Scenes:pick('旅行場景','Travel scenes','旅の風景')}[s.page];
 $$('[data-t]').forEach(el=>el.textContent=t(el.dataset.t));$('vehicle').setAttribute('aria-label',t('selectVehicle'));$$('.bottomnav button').forEach(b=>b.classList.toggle('active',b.dataset.page===s.page));$$('.panel').forEach(p=>p.classList.toggle('active',p.id==='page'+s.page));[['climateAC','ac'],['climateRecirc','recirc'],['climateMax','acMax'],['climateAirCare','airCare'],['climateSmart','smart']].forEach(([id,key])=>$(id).classList.toggle('active',!!s[key]&&!s.powerOff));$('climateOff').classList.toggle('active',!!s.powerOff);$$('[data-auto]').forEach(b=>{let active=!s.powerOff&&s.fanMode==='auto'&&(b.dataset.auto==='auto'||b.dataset.auto===s.autoLevel);b.classList.toggle('active',active);b.classList.toggle('auto-level',b.dataset.auto!=='auto')});$('autoStatus').textContent=s.powerOff?'OFF':s.fanMode==='auto'?'AUTO · '+levelNames[s.autoLevel][s.lang==='zh'?0:s.lang==='ja'?2:1]:pick('手動','Manual','手動');
@@ -1714,9 +1733,9 @@ body .hero .hero-scenery::before,body .hero .hero-scenery::after {content:none!i
    if(forest && hero.clientWidth && hero.clientHeight){
      // The upper photo is 9:16, cropped at 53%. Continue its remaining ground below the hero.
      const photoHeight=hero.clientWidth*16/9;
-     const groundFraction=.47*(1-hero.clientHeight/photoHeight);
+     const forestCropTop=Math.max(0,photoHeight-hero.clientHeight)*.53;
      document.documentElement.style.setProperty('--forest-floor-photo','url("'+mobilePath+suffix+'")');
-     document.documentElement.style.setProperty('--forest-floor-scale',(100/Math.max(.01,groundFraction))+'%');
+     document.documentElement.style.setProperty('--forest-floor-offset',-(forestCropTop+hero.clientHeight)+'px');
    }
    if(mobile.getAttribute('srcset')!==mobilePath+suffix) mobile.srcset=mobilePath+suffix;
    if(img.getAttribute('src')!==desktopPath+suffix) img.src=desktopPath+suffix;
