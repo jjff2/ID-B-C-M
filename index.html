@@ -1641,7 +1641,50 @@ body[data-vehicle="idtiguan"] .hero #jf-photo img{object-position:center center!
 }
 
 </style>
-</head>
+<style id="jf-v8-stable-mobile-layout">
+@media(max-width:900px) and (orientation:portrait){
+/* Fixed photo/card geometry: never derive hero height from the running card's height. */
+html body[data-page="Home"][data-scenery] #app .hero,
+html body[data-page="Home"][data-vehicle="idtiguan"] #app .hero{
+ height:clamp(390px,100vw,570px)!important;min-height:0!important;max-height:none!important;
+}
+/* Preserve a stable card footprint across idle/running state changes. */
+html body[data-page="Home"] #pageHome #homeCampCard{
+ box-sizing:border-box!important;min-height:242px!important;
+ margin-top:0!important;transform:none!important;
+ display:flex!important;flex-direction:column!important;justify-content:space-between!important;
+}
+html body[data-page="Home"] #pageHome #homeCampCard .home-camp-heading{min-height:74px!important;}
+html body[data-page="Home"] #pageHome #homeEndTime{min-height:19px!important;display:block!important;visibility:visible!important;}
+html body[data-page="Home"] #pageHome #homeEndTime:empty{visibility:hidden!important;}
+html body[data-page="Home"] #pageHome #homeCampCard .home-camp-metrics{min-height:53px!important;}
+html body[data-page="Home"] #pageHome #homeCampCard .home-start{min-height:54px!important;flex-shrink:0!important;}
+/* Scene remains behind the battery cards, without a sudden black rectangle. */
+html body[data-page="Home"][data-scenery] #app .content{
+ background-image:linear-gradient(180deg,rgba(9,22,27,.06),rgba(9,22,27,.25)),var(--forest-floor-photo)!important;
+ background-size:100% 100%,cover!important;
+ background-position:center center,center bottom!important;
+ background-repeat:no-repeat!important;
+ background-color:#14242b!important;
+ padding-bottom:calc(140px + env(safe-area-inset-bottom,0px))!important;
+ overflow:visible!important;
+}
+html body[data-page="Home"] #app #pageHome.active{overflow:visible!important;padding-bottom:24px!important;}
+html body[data-page="Home"] #app .stage{height:auto!important;max-height:none!important;overflow:visible!important;}
+html body[data-page="Home"] #app{height:auto!important;min-height:100dvh!important;overflow:visible!important;}
+html body[data-page="Home"]{overflow-y:auto!important;height:auto!important;}
+/* Keep the lighthouse top visible by biasing the crop toward the sky. */
+html body[data-page="Home"][data-scenery="lighthouse"] #app .hero #jf-photo img{
+ object-position:center 12%!important;
+}
+html body[data-page="Home"][data-scenery="lighthouse"] #app .hero .hero-title{top:10%!important;}
+html body[data-page="Home"] #app .bottomnav{position:fixed!important;z-index:9999!important;}
+}
+@media(max-width:900px) and (orientation:portrait) and (max-height:720px){
+html body[data-page="Home"][data-scenery] #app .hero,
+html body[data-page="Home"][data-vehicle="idtiguan"] #app .hero{height:clamp(310px,86vw,400px)!important;}
+}
+</style></head>
 <body data-theme="A"><div class="app" id="app"><aside aria-label="主選單" class="v14-sidebar">
 <div class="v14-brand"><div class="v14-mark">△</div><b>JFVAG</b><small>CAMPING</small></div>
 <button class="v14-nav active" data-v14-nav="Home" type="button"><span>⌂</span><b data-t="navHome">車輛</b></button>
