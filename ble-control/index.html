@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#091623">
+<title>JF ID.Buzz Camping Control · BLE</title>
+<style>
+:root{color-scheme:dark;--mint:#80e3da;--ink:#f1f6fc;--muted:#a7b9ca;--card:#15283b;--border:#325068}
+*{box-sizing:border-box}html{background:#07111d}body{margin:0;color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 40% -20%,#2c526d 0,#0b1c2e 46%,#07111d 100%);min-height:100dvh}
+main{max-width:480px;margin:0 auto;padding:calc(22px + env(safe-area-inset-top)) 19px calc(26px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:20px}
+.brand{font-size:19px;font-weight:850;line-height:1.3}.brand b{color:var(--mint)}small,.meta{color:var(--muted);font-size:12px}
+.pill{border:1px solid #3c5d6e;border-radius:40px;padding:7px 10px;font-size:12px;color:#b4c4d1;white-space:nowrap}
+.pill.ok{color:var(--mint);border-color:#488982}
+.scene{height:196px;position:relative;border:1px solid #3b5b6e;border-radius:21px;overflow:hidden;background:linear-gradient(#1c3650,#54758d 66%,#193045 66%)}
+.scene:before{content:"";position:absolute;right:43px;top:26px;width:47px;height:47px;background:#ffe3a1;border-radius:50%;box-shadow:0 0 34px #ffe09b55}
+.ground{position:absolute;bottom:0;width:100%;height:39px;background:#101f2d}
+.scene svg{position:absolute;width:90%;max-width:350px;bottom:18px;left:50%;transform:translateX(-50%);filter:drop-shadow(0 12px 8px #02070c8c)}
+h1{font-size:25px;margin:24px 0 4px;letter-spacing:-.02em}
+p.intro{color:var(--muted);font-size:14px;margin:0 0 18px}
+.card{background:#15283be8;border:1px solid var(--border);padding:19px;border-radius:19px;margin-bottom:14px}
+.label{color:var(--muted);font-size:13px}.headrow{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.state{font-size:26px;line-height:1.4;font-weight:800;margin:7px 0}.state.on{color:var(--mint)}
+.indicator{display:inline-block;background:#e0a663;width:9px;height:9px;border-radius:50%;margin-right:7px}
+.indicator.on{background:#72d8a6;box-shadow:0 0 0 4px #72d8a626}.indicator.wait{background:#718ba1}
+.buttons{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}button{font:inherit;cursor:pointer}
+.btn{min-height:57px;border:1px solid #49647b;background:#20364a;color:#f4f8fd;border-radius:16px;font-size:18px;font-weight:750}
+.btn.primary{background:var(--mint);color:#09232b;border-color:var(--mint)}
+.btn:disabled{opacity:.42;cursor:default}.wide{width:100%;min-height:49px;font-size:15px;margin-top:14px}
+.mini{min-height:40px;padding:0 12px;font-size:13px;border:1px solid #4c6576;background:transparent;color:#d7e7ee;border-radius:10px}
+.keyrow{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px;margin-top:10px}
+.info{border-top:1px solid #38556b;padding-top:12px;margin-top:12px}
+.mono{font:12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;word-break:break-word;color:#d6e4f1;margin-top:5px}
+.help{color:var(--muted);font-size:12px;line-height:1.7;margin-top:9px}
+.warn{font-size:12px;line-height:1.7;border:1px solid #76614f;background:#3c3027;color:#f0dcc3;border-radius:13px;padding:12px 15px;margin-top:13px}
+.footer{text-align:center;font-size:11px;color:#8297a9;margin-top:18px}
+</style>
+</head>
+<body><main>
+<header><div><div class="brand"><b>JF</b> ID.Buzz</div><div class="meta">CAMPING CONTROL · V1.2 BLE</div></div><span class="pill" id="connection">● 尚未連線</span></header>
+<div class="scene" role="img" aria-label="露營車夜景插畫"><div class="ground"></div>
+<svg viewBox="0 0 340 145" aria-hidden="true"><path d="M28 103 L28 69 Q29 53 52 52 L97 45 L154 23 L257 23 Q289 23 302 51 L318 72 L320 103 Z" fill="#dce9e8" stroke="#8daab2" stroke-width="3"/><path d="M106 47 L157 29 L234 29 L234 63 L106 63 Z" fill="#183c55"/><path d="M242 29 L257 29 Q282 31 291 55 L296 63 L242 63 Z" fill="#183c55"/><rect x="38" y="68" width="280" height="33" rx="5" fill="#63c8c4"/><rect x="38" y="93" width="280" height="12" fill="#203a48"/><rect x="38" y="58" width="35" height="14" rx="5" fill="#fff7cc"/><rect x="299" y="76" width="15" height="19" rx="4" fill="#c74647"/><circle cx="92" cy="107" r="23" fill="#101923"/><circle cx="92" cy="107" r="12" fill="#a9b8c0"/><circle cx="268" cy="107" r="23" fill="#101923"/><circle cx="268" cy="107" r="12" fill="#a9b8c0"/></svg>
+</div>
+<h1>露營模式控制</h1>
+<p class="intro">透過藍牙連線 ESP32，iPhone 可以繼續使用 5G 上網</p>
+<section class="card">
+ <div class="headrow"><span class="label">藍牙連線</span><span class="label">JF-IDBUZZ-TEST</span></div>
+ <button type="button" id="connect" class="btn primary wide">連接藍牙</button>
+ <div class="help" id="bleHelp">請使用 iPhone 的 Bluefy 開啟此 HTTPS 網頁。</div>
+</section>
+<section class="card">
+ <div class="headrow"><span class="label">目前狀態</span><span class="label"><span id="dot" class="indicator wait"></span><span id="tiny">尚未讀取</span></span></div>
+ <div class="state" id="state">尚未讀取</div>
+ <div class="label" id="detail">連線後讀取 ESP32 模擬狀態</div>
+</section>
+<section class="card">
+ <span class="label">控制</span>
+ <div class="buttons"><button type="button" id="start" class="btn primary" disabled>啟動</button><button type="button" id="stop" class="btn" disabled>關閉</button></div>
+ <div class="keyrow"><span class="label">最後指令回覆</span><button type="button" id="refresh" class="mini" disabled>更新狀態</button></div>
+ <div class="mono" id="reply" aria-live="polite">尚未傳送</div>
+</section>
+<section class="card">
+ <div class="headrow"><span class="label">通訊資訊</span><span class="label">ESP32-S3</span></div>
+ <div class="keyrow"><span class="label">控制方式</span><strong>Bluetooth LE</strong></div>
+ <div class="keyrow"><span class="label">裝置</span><span id="device">尚未連線</span></div>
+ <div class="keyrow"><span class="label">車輛 CAN</span><span>未啟用</span></div>
+ <div class="info help">這個藍牙頁面與 ESP32 的 Wi-Fi 控制頁讀取同一份模擬狀態。</div>
+</section>
+<div class="warn">通訊測試版本：啟動／關閉只修改 ESP32 記憶體中的模擬狀態，不會啟動車輛空調，也不會送出 CAN 指令。</div>
+<div class="footer">JF ID.Buzz · V1.2 · BLE / Wi-Fi</div>
+</main>
+<script>
+'use strict';
+const UUID_SERVICE='8a98c000-2fcb-4d56-a640-11e8e5611000';
+const UUID_COMMAND='8a98c001-2fcb-4d56-a640-11e8e5611000';
+const UUID_STATUS='8a98c002-2fcb-4d56-a640-11e8e5611000';
+const $=id=>document.getElementById(id);
+const enc=new TextEncoder(),dec=new TextDecoder();
+let device=null,cmdChar=null,statusChar=null,busy=false;
+const isConnected=()=>!!(device&&device.gatt&&device.gatt.connected&&cmdChar&&statusChar);
+function setBusy(v){busy=v;$('connect').disabled=v;$('start').disabled=$('stop').disabled=$('refresh').disabled=v||!isConnected();}
+function setConnection(connected,note){$('connection').textContent=connected?'● 已連線':'● 未連線';$('connection').classList.toggle('ok',connected);$('device').textContent=connected?(device.name||'JF-IDBUZZ-TEST'):'尚未連線';if(note)$('detail').textContent=note;setBusy(busy);}
+function reset(note){cmdChar=null;statusChar=null;$('state').textContent='尚未讀取';$('state').classList.remove('on');$('tiny').textContent='待連線';$('dot').className='indicator wait';$('connect').textContent='重新連接藍牙';setConnection(false,note||'藍牙已斷線');}
+function renderState(on){$('state').textContent=on?'模擬運行中':'模擬已關閉';$('state').classList.toggle('on',on);$('tiny').textContent=on?'運行中':'已關閉';$('dot').className='indicator'+(on?' on':'');$('detail').textContent='ESP32 模擬狀態 · 車輛 CAN 未啟用';}
+function decodeValue(v){return dec.decode(new Uint8Array(v.buffer,v.byteOffset,v.byteLength));}
+function handleStatus(raw){if(!raw)return;$('reply').textContent=raw;if(raw.startsWith('SIM_STARTED'))renderState(true);else if(raw.startsWith('SIM_STOPPED'))renderState(false);else{const m=raw.match(/SIM=(ON|OFF)/);if(m)renderState(m[1]==='ON');}}
+function onNotification(event){try{handleStatus(decodeValue(event.target.value));}catch(e){$('reply').textContent='通知讀取失敗：'+e.message;}}
+async function send(cmd){if(!isConnected())throw Error('藍牙尚未連線');setBusy(true);try{
+ if(typeof cmdChar.writeValueWithResponse==='function')await cmdChar.writeValueWithResponse(enc.encode(cmd));
+ else if(typeof cmdChar.writeValue==='function')await cmdChar.writeValue(enc.encode(cmd));
+ else throw Error('瀏覽器不支援藍牙寫入');
+ await new Promise(resolve=>setTimeout(resolve,180));
+ const v=await statusChar.readValue();handleStatus(decodeValue(v));
+}finally{setBusy(false);}}
+async function connect(){
+ if(!window.isSecureContext){$('bleHelp').textContent='請使用 HTTPS 網址開啟網頁';return;}
+ if(!navigator.bluetooth){$('bleHelp').textContent='瀏覽器沒有 Web Bluetooth，請改用 iPhone Bluefy 開啟此網頁';return;}
+ setBusy(true);$('connect').textContent='連線中…';
+ try{
+  if(device&&device.gatt&&device.gatt.connected)device.gatt.disconnect();
+  device=await navigator.bluetooth.requestDevice({filters:[{namePrefix:'JF-IDBUZZ'}],optionalServices:[UUID_SERVICE]});
+  device.addEventListener('gattserverdisconnected',()=>reset('藍牙已斷線，請重新連線'));
+  const server=await device.gatt.connect();
+  const service=await server.getPrimaryService(UUID_SERVICE);
+  cmdChar=await service.getCharacteristic(UUID_COMMAND);
+  statusChar=await service.getCharacteristic(UUID_STATUS);
+  statusChar.addEventListener('characteristicvaluechanged',onNotification);
+  await statusChar.startNotifications();
+  setConnection(true,'藍牙已連線，正在讀取狀態');
+  $('connect').textContent='重新選擇裝置';
+  await send('STATUS');
+ }catch(e){reset('連線未完成');$('reply').textContent='連線失敗：'+(e.message||String(e));}
+ finally{setBusy(false);}
+}
+async function command(cmd){if(busy||!isConnected())return;try{await send(cmd);}catch(e){$('reply').textContent='操作失敗：'+(e.message||String(e));if(!device||!device.gatt.connected)reset('藍牙已斷線');}}
+$('connect').addEventListener('click',connect);
+$('start').addEventListener('click',()=>command('START'));
+$('stop').addEventListener('click',()=>command('STOP'));
+$('refresh').addEventListener('click',()=>command('STATUS'));
+if(!navigator.bluetooth)$('bleHelp').textContent='請使用支援 Web Bluetooth 的 iPhone Bluefy 開啟此 HTTPS 網頁';
+</script>
+</body></html>
