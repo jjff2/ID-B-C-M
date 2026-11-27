@@ -1834,8 +1834,8 @@ html body[data-page="Home"][data-vehicle="idtiguan"] #app .hero{height:clamp(310
 <div class="camping-prefs-desc" data-t="campingPreferencesHint">依車型分別記憶，切換車型後自動帶入</div>
 <div class="toggle-list" id="prefs"></div>
 </div><div class="jfFeatureArea" id="jfFeatureArea">
-<div class="jfFeatureTitle" id="jfFeatureTitle">露營自動化</div>
-<div class="jfFeatureHint" id="jfFeatureHint">以下選項會保存在此手機，待晶片韌體整合後才會作用於車輛。</div>
+<div class="jfFeatureTitle" id="jfFeatureTitle">其他設定</div>
+<div class="jfFeatureHint" id="jfFeatureHint">此處設定會儲存在手機中。</div>
 <div class="jfFeatureToggles" id="jfFeatureToggles"></div>
 </div></section>
 <section class="panel" id="pageSettings"><div class="control-group vehicle-settings-group"><div class="control-label"><span data-t="selectVehicle">選擇車型</span></div><p class="vehicle-settings-hint" data-t="vehicleSettingsHint">切換車型後，自動載入該車型的空調與露營偏好設定。</p><select aria-label="選擇車型" class="vehicle-select" id="vehicle"><option value="buzz">ID. Buzz</option><option value="id45">ID.4 / ID.5</option><option value="enyaq">Škoda Enyaq</option><option value="idtiguan">ID. Tiguan</option></select></div><div class="control-group"><label class="control-label" for="scenery" data-t="scenery">場景樣式</label><div class="langandstyle"><select id="scenery"><option value="lake" data-t="lake">山湖</option><option value="forest" data-t="forest">森林</option><option value="lighthouse" data-t="lighthouse">海岸燈塔</option></select></div></div><div class="control-group"><div class="control-label" data-t="language">語言</div><div class="langandstyle"><select aria-label="Language" id="language"><option value="zh">繁體中文</option><option value="en">English</option><option value="ja">日本語</option></select></div></div>
@@ -2180,50 +2180,50 @@ updateInfo();
 (function(){
 'use strict';
 const $=id=>document.getElementById(id);
-const storageKey='jfvag-camping-featureprefs-v15';
+const storageKey='jfvag-camping-preferences-compact-v1';
 const spec=[
- {key:'recircMemory',defaultValue:false,title:['記憶內循環','Remember recirculation','内気循環を記憶'],desc:['下一次車輛通電時恢復上次狀態','Restore the last setting when the car starts','次回始動時に前回の設定を復元']},
- {key:'autoHandoff',defaultValue:true,title:['螢幕啟動後自動接管','Take over after screen start','画面からの開始後に自動管理'],desc:['偵測原廠按鍵後啟用續開管理','Start renewal management after an in-car start','車内操作後に延長を管理']},
- {key:'ambientFeedback',defaultValue:false,title:['露營狀態氛圍燈','Ambient light status','アンビエントライトで状態表示'],desc:['啟動橘色・關閉紅色','Orange when on, red when off','開始時オレンジ・停止時赤']},
- {key:'stopOnDrive',defaultValue:true,title:['開始行駛時停止露營續開','Stop renewal when driving','走行時に延長を停止'],desc:['需先驗證 READY 與油門狀態','Requires verified READY and pedal status','READY・ペダル状態の確認が必要']},
- {key:'tripleUnlock',defaultValue:true,title:['解鎖三下：單次 30 分鐘','Triple unlock: one 30-min session','3回解錠：30分の単発運転'],desc:['不啟動 29 分鐘自動續開','No automatic 29-minute renewal','29分ごとの自動延長はしない']},
- {key:'tripleLock',defaultValue:true,title:['鎖車三下：停止','Triple lock: stop','3回施錠：停止'],desc:['停止單次空調或持續露營','Stop one-time session or camping','単発・連続の両モードを停止']}
+ {key:'recircMemory',defaultValue:false,title:['內循環記憶','Recirculation memory','内気循環の記憶']},
+ {key:'ambientFeedback',defaultValue:false,title:['燈光提示','Light indication','ライト表示']},
+ {key:'remote',defaultValue:true,title:['遙控操作','Remote operation','リモコン操作']},
+ {key:'safety',defaultValue:true,title:['行車保護','Driving protection','走行保護']}
 ];
 let saved={};try{saved=JSON.parse(localStorage.getItem(storageKey)||'{}')||{}}catch(_){}
 const vehicle=()=>$('vehicle')?.value||'buzz';
-const langIndex=()=>$('language')?.value==='en'?1:$('language')?.value==='ja'?2:0;
+const language=()=>$('language')?.value==='en'?1:$('language')?.value==='ja'?2:0;
 function settings(){
  const key=vehicle();
  if(!saved[key]||typeof saved[key]!=='object')saved[key]={};
- for(const feature of spec)if(typeof saved[key][feature.key]!=='boolean')saved[key][feature.key]=feature.defaultValue;
+ for(const f of spec)if(typeof saved[key][f.key]!=='boolean')saved[key][f.key]=f.defaultValue;
  return saved[key];
 }
 function persist(){try{localStorage.setItem(storageKey,JSON.stringify(saved));}catch(_){}}
 function render(){
- const i=langIndex(),v=settings(),target=$('jfFeatureToggles');
- $('jfFeatureTitle').textContent=['露營自動化','Camping automation','キャンプ自動化'][i];
- $('jfFeatureHint').textContent=['以下選項保存在此手機；待韌體整合後才會作用於車輛。','Saved on this phone; vehicle control requires firmware integration.','このスマホに保存されます。車両操作にはファームウェア更新が必要です。'][i];
+ const i=language(),value=settings(),target=$('jfFeatureToggles');
+ $('jfFeatureTitle').textContent=['其他設定','Additional settings','その他の設定'][i];
+ $('jfFeatureHint').textContent=['此處設定會儲存在手機中。','Settings are saved on this phone.','設定はこのスマホに保存されます。'][i];
  $('jfLockTitle').textContent=['門鎖控制','Door locks','ドアロック'][i];
- $('jfLockHint').textContent=['需先驗證舒適 CAN、車門狀態及 BLE 安全配對，才能啟用。','Requires verified comfort CAN, door status and secure BLE pairing.','コンフォートCAN・ドア状態・安全なBLE認証の検証後に有効になります。'][i];
- $('jfLockBtn').textContent=['上鎖','Lock','施錠'][i];$('jfUnlockBtn').textContent=['解鎖','Unlock','解錠'][i];
+ $('jfLockHint').textContent=['此功能尚未啟用。','Not yet enabled.','まだ有効ではありません。'][i];
+ $('jfLockBtn').textContent=['上鎖','Lock','施錠'][i];
+ $('jfUnlockBtn').textContent=['解鎖','Unlock','解錠'][i];
  target.replaceChildren();
- for(const feat of spec){
-  const btn=document.createElement('button');btn.type='button';btn.className='jfFeatureToggle';
-  btn.setAttribute('aria-pressed',String(v[feat.key]));
-  const lines=document.createElement('span');lines.className='jfFeatureText';
-  const title=document.createElement('strong');title.textContent=feat.title[i];
-  const subtitle=document.createElement('small');subtitle.textContent=feat.desc[i];
-  const sw=document.createElement('span');sw.className='jfFeatureSwitch';sw.setAttribute('aria-hidden','true');
-  lines.append(title,subtitle);btn.append(lines,sw);
-  btn.addEventListener('click',()=>{v[feat.key]=!v[feat.key];persist();btn.setAttribute('aria-pressed',String(v[feat.key]));});
-  target.append(btn);
+ for(const item of spec){
+  const button=document.createElement('button');
+  button.type='button';button.className='jfFeatureToggle';
+  button.setAttribute('aria-pressed',String(value[item.key]));
+  const wrap=document.createElement('span');wrap.className='jfFeatureText';
+  const title=document.createElement('strong');title.textContent=item.title[i];
+  const toggle=document.createElement('span');toggle.className='jfFeatureSwitch';
+  toggle.setAttribute('aria-hidden','true');
+  wrap.append(title);button.append(wrap,toggle);
+  button.addEventListener('click',()=>{value[item.key]=!value[item.key];persist();button.setAttribute('aria-pressed',String(value[item.key]));});
+  target.append(button);
  }
  persist();
 }
 window.JFVAG_CAMPING_PREFERENCES=Object.freeze({getCurrent:()=>({...settings()}),getVehicle:()=>vehicle()});
 $('vehicle').addEventListener('change',render);
 $('language').addEventListener('change',render);
-$('reset').addEventListener('click',()=>{setTimeout(render,10);});
+$('reset').addEventListener('click',()=>setTimeout(render,10));
 render();
 })();
 </script>
