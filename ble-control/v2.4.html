@@ -1912,6 +1912,60 @@ html body[data-page="Home"][data-vehicle="idtiguan"] #app .hero{height:clamp(310
  html body #app .content{min-height:0!important;}
  html body #app .panel.active{min-height:0!important;overflow-y:auto!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch!important;padding-bottom:36px!important;}
 }
+</style><style id="jfvag-v24-one-line-layout-fix">
+/* Keep one setting in one row: label | field + action. No full-width input. */
+#jfv24-climate .jfv24-line,#jfv24-camp .jfv24-line,#jfv24-settings .jfv24-line{
+ display:grid!important;
+ grid-template-columns:minmax(0,1fr) max-content!important;
+ align-items:center!important;
+ column-gap:8px!important;
+ margin:9px 0!important;
+ flex-wrap:nowrap!important;
+}
+#jfv24-climate .jfv24-line>label,#jfv24-camp .jfv24-line>label,#jfv24-settings .jfv24-line>label{
+ min-width:0!important;
+ width:auto!important;
+ overflow-wrap:anywhere;
+ font-size:13px!important;
+}
+#jfv24-climate .jfv24-control,#jfv24-camp .jfv24-control,#jfv24-settings .jfv24-control{
+ display:flex!important;
+ flex-wrap:nowrap!important;
+ justify-content:flex-end!important;
+ align-items:center!important;
+ gap:6px!important;
+ min-width:0!important;
+ width:max-content!important;
+ max-width:100%!important;
+}
+#jfv24-climate .jfv24-control input,#jfv24-camp .jfv24-control input,
+#jfv24-climate .jfv24-control select,#jfv24-camp .jfv24-control select{
+ box-sizing:border-box!important;
+ flex:0 0 80px!important;
+ width:80px!important;
+ min-width:0!important;
+ max-width:80px!important;
+ height:38px!important;
+ padding:6px 9px!important;
+}
+#jfv24-camp #jfv24-mode{flex-basis:126px!important;width:126px!important;max-width:126px!important}
+#jfv24-camp #jfv24-color{flex-basis:80px!important;width:80px!important}
+#jfv24-climate .jfv24-control button,#jfv24-camp .jfv24-control button,#jfv24-settings .jfv24-control button{
+ flex:0 0 auto!important;
+ width:auto!important;
+ white-space:nowrap!important;
+ min-width:0!important;
+ padding:8px 10px!important;
+ min-height:38px!important;
+}
+@media(max-width:430px){
+ .jfv24-panel{padding:12px!important}
+ #jfv24-camp .jfv24-control:has([data-jf-cmd="PRESET:0"]){
+  width:100%!important;justify-content:flex-end!important;flex-wrap:wrap!important;
+ }
+ #jfv24-camp .jfv24-line:has([data-jf-cmd="PRESET:0"]){grid-template-columns:68px minmax(0,1fr)!important}
+ #jfv24-camp .jfv24-control:has([data-jf-cmd="PRESET:0"]) button{padding:7px 7px!important}
+}
 </style></head>
 <body data-theme="A"><div class="app" id="app"><aside aria-label="主選單" class="v14-sidebar">
 <div class="v14-brand"><div class="v14-mark">△</div><b>JFVAG</b><small>CAMPING</small></div>
