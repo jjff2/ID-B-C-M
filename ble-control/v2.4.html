@@ -1812,7 +1812,85 @@ html body[data-page="Home"][data-vehicle="idtiguan"] #app .hero{height:clamp(310
 .jfv24-control input,.jfv24-control select{min-width:64px;max-width:150px;width:100%;padding:8px;border:1px solid #d4ddde;background:white;border-radius:9px;font-size:13px;color:#26393b}
 .jfv24-panel small{font-size:11px;opacity:.73}
 #jfv24-last{word-break:break-word;font:11px ui-monospace,monospace;margin-top:8px}
-</style></head>
+</style>
+<style id="jfvag-v24-mobile-scroll-fix">
+/* 2026-12-30: On mobile, restore scrolling of tall Home, Climate and Settings pages.
+   Previous layered CSS froze body and nested containers at 100dvh, then clipped
+   active panels. Keep Camping's existing working scrolling rules unchanged. */
+@media (max-width:900px) {
+  /* Climate and Settings use ordinary document scrolling, avoiding nested
+     100dvh scroll traps in iOS Bluefy/WebKit. */
+  html:has(body[data-page="Climate"]),
+  html:has(body[data-page="Settings"]) {
+    height:auto!important; min-height:100%!important; overflow-y:auto!important;
+    -webkit-overflow-scrolling:touch!important;
+  }
+  html body:is([data-page="Climate"],[data-page="Settings"]) {
+    height:auto!important; min-height:100dvh!important;
+    overflow-x:hidden!important; overflow-y:auto!important;
+    -webkit-overflow-scrolling:touch!important;
+    touch-action:pan-y!important;
+  }
+  html body:is([data-page="Climate"],[data-page="Settings"]) #app,
+  html body:is([data-page="Climate"],[data-page="Settings"]) #app .stage {
+    position:relative!important; display:block!important;
+    height:auto!important; max-height:none!important; min-height:100dvh!important;
+    overflow:visible!important;
+  }
+  html body:is([data-page="Climate"],[data-page="Settings"]) #app .content {
+    position:relative!important; inset:auto!important;
+    display:flex!important; flex-direction:column!important; flex:none!important;
+    height:auto!important; max-height:none!important; min-height:0!important;
+    overflow:visible!important; overflow-x:clip!important;
+    padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))!important;
+    touch-action:pan-y!important;
+  }
+  html body[data-page="Climate"] #app #pageClimate.panel.active,
+  html body[data-page="Settings"] #app #pageSettings.panel.active {
+    position:relative!important; inset:auto!important;
+    flex:none!important; display:flex!important; flex-direction:column!important;
+    justify-content:flex-start!important; align-items:stretch!important;
+    height:auto!important; max-height:none!important; min-height:0!important;
+    overflow:visible!important;
+    padding-bottom:24px!important;
+    touch-action:pan-y!important;
+  }
+  html body:is([data-page="Climate"],[data-page="Settings"]) #app .bottomnav {
+    position:fixed!important; left:0!important; right:0!important; bottom:0!important;
+    z-index:9999!important;
+  }
+  /* Home preserves the immersive full-bleed vehicle photo. Only scroll the
+     controls overlay; no image movement or jumping bottom navigation. */
+  html body[data-page="Home"] #app .content {
+    min-height:0!important; max-height:100dvh!important;
+    overflow:hidden!important; pointer-events:none!important;
+  }
+  html body[data-page="Home"] #app #pageHome.panel.active {
+    display:flex!important; flex-direction:column!important;
+    flex:1 1 0!important; height:100%!important; max-height:100%!important; min-height:0!important;
+    justify-content:flex-start!important; align-items:stretch!important;
+    overflow-y:auto!important; overflow-x:hidden!important;
+    -webkit-overflow-scrolling:touch!important; overscroll-behavior-y:contain!important;
+    touch-action:pan-y!important; pointer-events:auto!important;
+    padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))!important;
+  }
+  html body[data-page="Home"] #app #pageHome.panel.active > * {
+    flex-shrink:0!important;
+  }
+  html body[data-page="Home"] #app .bottomnav {
+    position:fixed!important; bottom:0!important; z-index:9999!important;
+  }
+}
+/* Landscape browser dimensions where the page is desktop-width but phone-height:
+   allow its own active pane to scroll without clipping content. */
+@media (min-width:901px) and (max-height:640px) {
+  html body[data-page="Climate"] #pageClimate.panel.active,
+  html body[data-page="Settings"] #pageSettings.panel.active {
+    overflow-y:auto!important; -webkit-overflow-scrolling:touch!important;
+  }
+}
+</style>
+</head>
 <body data-theme="A"><div class="app" id="app"><aside aria-label="主選單" class="v14-sidebar">
 <div class="v14-brand"><div class="v14-mark">△</div><b>JFVAG</b><small>CAMPING</small></div>
 <button class="v14-nav active" data-v14-nav="Home" type="button"><span>⌂</span><b data-t="navHome">車輛</b></button>
